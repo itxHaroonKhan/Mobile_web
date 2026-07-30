@@ -48,6 +48,9 @@ if (slider2) {
       768: {
         perView: 2,
       },
+      480: {
+        perView: 1,
+      },
     },
   }).mount();
 }
@@ -72,6 +75,9 @@ if (slider3) {
       },
       768: {
         perView: 2,
+      },
+      480: {
+        perView: 1,
       },
     },
   }).mount();

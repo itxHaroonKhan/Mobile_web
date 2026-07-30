@@ -1,12 +1,7 @@
-const getProducts = async () => {
-  try {
-    const results = await fetch("./data/products.json");
-    const data = await results.json();
-    const products = data.products;
-    return products;
-  } catch (err) {
-    console.log(err);
-  }
+const productsData = {"products":[{"id":6,"title":"Apple iPhone 11","image":"./images/products/iphone/iphone3.jpeg","price":760,"category":"Featured Products"},{"id":3,"title":"Samsung Galaxy S21","image":"./images/products/sumsung/samsung2.jpeg","price":699,"category":"Special Products"},{"id":4,"title":"Apple iPhone 11","image":"./images/products/iphone/iphone2.jpeg","price":850,"category":"Special Products"},{"id":8,"title":"iPhone 12 Pro","image":"./images/products/iphone/iphone4.jpeg","price":999,"category":"Featured Products"},{"id":5,"title":"Samsung Galaxy A22","image":"./images/products/sumsung/samsung3.jpeg","price":349,"category":"Special Products"},{"id":7,"title":"iPhone SE","image":"./images/products/iphone/iphone1.jpeg","price":429,"category":"Featured Products"},{"id":10,"title":"iPhone 13","image":"./images/products/iphone/iphone5.jpeg","price":799,"category":"Special Products"},{"id":11,"title":"Samsung Galaxy Note","image":"./images/products/sumsung/samsung4.jpeg","price":899,"category":"Special Products"},{"id":13,"title":"iPhone 14","image":"./images/products/iphone/iphone6.jpeg","price":1099,"category":"Trending Products"},{"id":12,"title":"Samsung Galaxy S22","image":"./images/products/sumsung/samsung5.jpeg","price":1099,"category":"Special Products"},{"id":14,"title":"Samsung Galaxy A12","image":"./images/products/sumsung/samsung1.jpeg","price":249,"category":"Trending Products"},{"id":9,"title":"iPhone 11 Pro Max","image":"./images/products/iphone/iphone3.jpeg","price":1099,"category":"Special Products"},{"id":15,"title":"Samsung Galaxy M32","image":"./images/products/sumsung/samsung6.jpeg","price":299,"category":"Trending Products"},{"id":16,"title":"iPhone XR","image":"./images/products/iphone/iphone4.jpeg","price":599,"category":"Special Products"},{"id":17,"title":"Samsung Galaxy S23","image":"./images/products/sumsung/samsung5.jpeg","price":1199,"category":"Trending Products"},{"id":2,"title":"Apple iPhone 11","image":"./images/products/iphone/iphone1.jpeg","price":300,"category":"Special Products"},{"id":18,"title":"Samsung Galaxy A52","image":"./images/products/sumsung/samsung2.jpeg","price":499,"category":"Trending Products"},{"id":20,"title":"iPhone 12 Mini","image":"./images/products/iphone/iphone2.jpeg","price":699,"category":"Special Products"},{"id":19,"title":"Samsung Galaxy S21 FE","image":"./images/products/sumsung/samsung1.jpeg","price":749,"category":"Trending Products"},{"id":1,"title":"iPhone 14 Pro","image":"./images/products/iphone/iphone5.jpeg","price":1099,"category":"Special Products"},{"id":24,"title":"Samsung Galaxy A72","image":"./images/products/sumsung/samsung2.jpeg","price":599,"category":"Featured Products"},{"id":21,"title":"iPhone 13 Mini","image":"./images/products/iphone/iphone6.jpeg","price":699,"category":"Trending Products"},{"id":25,"title":"Samsung Galaxy M52","image":"./images/products/sumsung/samsung1.jpeg","price":399,"category":"Special Products"},{"id":22,"title":"Samsung Galaxy S22+","image":"./images/products/sumsung/samsung3.jpeg","price":999,"category":"Trending Products"},{"id":23,"title":"iPhone 14 Plus","image":"./images/products/iphone/iphone4.jpeg","price":899,"category":"Featured Products"}]};
+
+const getProducts = () => {
+  return productsData.products;
 };
 
 /*
@@ -16,8 +11,8 @@ Load Category Products
  */
 const categoryCenter = document.querySelector(".category__center");
 
-window.addEventListener("DOMContentLoaded", async function () {
-  const products = await getProducts();
+window.addEventListener("DOMContentLoaded", function () {
+  const products = getProducts();
   displayProductItems(products);
 });
 
@@ -32,19 +27,19 @@ const displayProductItems = items => {
                       <h3>${product.title}</h3>
                       <div class="rating">
                         <svg>
-                          <use xlink:href="./images/sprite.svg#icon-star-full"></use>
+                          <use href="#icon-star-full"></use>
                         </svg>
                         <svg>
-                          <use xlink:href="./images/sprite.svg#icon-star-full"></use>
+                          <use href="#icon-star-full"></use>
                         </svg>
                         <svg>
-                          <use xlink:href="./images/sprite.svg#icon-star-full"></use>
+                          <use href="#icon-star-full"></use>
                         </svg>
                         <svg>
-                          <use xlink:href="./images/sprite.svg#icon-star-full"></use>
+                          <use href="#icon-star-full"></use>
                         </svg>
                         <svg>
-                          <use xlink:href="./images/sprite.svg#icon-star-empty"></use>
+                          <use href="#icon-star-empty"></use>
                         </svg>
                       </div>
                       <div class="product__price">
@@ -56,21 +51,21 @@ const displayProductItems = items => {
                       <li>
                         <a data-tip="Quick View" data-place="left" href="#">
                           <svg>
-                            <use xlink:href="./images/sprite.svg#icon-eye"></use>
+                            <use href="#icon-eye"></use>
                           </svg>
                         </a>
                       </li>
                       <li>
                         <a data-tip="Add To Wishlist" data-place="left" href="#">
                           <svg>
-                            <use xlink:href="./images/sprite.svg#icon-heart-o"></use>
+                            <use href="#icon-heart-o"></use>
                           </svg>
                         </a>
                       </li>
                       <li>
                         <a data-tip="Add To Compare" data-place="left" href="#">
                           <svg>
-                            <use xlink:href="./images/sprite.svg#icon-loop2"></use>
+                            <use href="#icon-loop2"></use>
                           </svg>
                         </a>
                       </li>
@@ -95,12 +90,12 @@ const filterBtn = document.querySelectorAll(".filter-btn");
 const categoryContainer = document.getElementById("category");
 
 if (categoryContainer) {
-  categoryContainer.addEventListener("click", async e => {
+  categoryContainer.addEventListener("click", e => {
     const target = e.target.closest(".section__title");
     if (!target) return;
 
     const id = target.dataset.id;
-    const products = await getProducts();
+    const products = getProducts();
 
     if (id) {
       // remove active from buttons
